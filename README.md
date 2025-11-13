@@ -25,3 +25,13 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+
+
+// ========== Comandos para criar o projeto ==========
+// ng new user-management-app --routing --style=css
+// cd user-management-app
+// ng generate service services/auth
+// ng generate component components/login
+// ng generate component components/register
+// ng generate component components/home
