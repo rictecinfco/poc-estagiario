@@ -1,0 +1,78 @@
+<div class="container">
+  <div class="form-card">
+    <h2>Cadastro de Usuário</h2>
+
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+      <div class="form-group">
+        <label for="nome">Nome</label>
+        <input
+          type="text"
+          id="nome"
+          name="nome"
+          [(ngModel)]="user.nome"
+          required
+          minlength="3"
+          class="form-control"
+          #nome="ngModel"
+        />
+        <div *ngIf="nome.invalid && nome.touched" class="error-text">
+          Nome deve ter no mínimo 3 caracteres
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="user.email"
+          required
+          email
+          class="form-control"
+          #email="ngModel"
+        />
+        <div *ngIf="email.invalid && email.touched" class="error-text">
+          Email inválido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input
+          type="password"
+          id="senha"
+          name="senha"
+          [(ngModel)]="user.senha"
+          required
+          minlength="6"
+          class="form-control"
+          #senha="ngModel"
+        />
+        <div *ngIf="senha.invalid && senha.touched" class="error-text">
+          Senha deve ter no mínimo 6 caracteres
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="registerForm.invalid"
+      >
+        Cadastrar
+      </button>
+    </form>
+
+    <p class="text-center">
+      Já tem uma conta? <a routerLink="/login">Fazer login</a>
+    </p>
+  </div>
+</div>
